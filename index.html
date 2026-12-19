@@ -121,9 +121,10 @@ function startListening() {
     processCommand(command);
   };
 
-  recognition.onerror = function() {
-    statusText.innerText = "Microphone error. Try again.";
-  };
+  recognition.onerror = function(event) {
+  statusText.innerText = "Error: " + event.error;
+  replyText.innerText = "Details: " + event.error;
+};
 
   recognition.onend = function() {
     if (statusText.innerText === "Listening...") {
