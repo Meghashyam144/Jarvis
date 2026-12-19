@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI Assistant</title>
+
+<style>
+body {
+  background: #06111f;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+h1 {
+  color: #00e5ff;
+  font-size: 35px;
+  letter-spacing: 4px;
+}
+
+.circle {
+  width: 150px;
+  height: 150px;
+  border: 3px solid #00e5ff;
+  border-radius: 50%;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  box-shadow: 0 0 25px #00e5ff;
+}
+
+button {
+  background: #00e5ff;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+#status {
+  color: #00e5ff;
+  margin: 20px;
+}
+
+#reply {
+  color: #b8eaff;
+  margin: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+<div class="circle">🤖</div>
+
+<h3 id="status">System Ready</h3>
+
+<button onclick="startListening()">
+🎤 Speak to JARVIS
+</button>
+
+<p id="command">Your command appears here</p>
+<p id="reply">Waiting for your command...</p>
+
+<script>
+
+const statusText = document.getElementById("status");
+const commandText = document.getElementById("command");
+const replyText = document.getElementById("reply");
+
+function speak(message) {
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "en-IN";
+  speech.rate = 1;
+
+  window.speechSynthesis.speak(speech);
+
+  replyText.innerText = message;
+}
+
+function startListening() {
+
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    statusText.innerText =
+      "Speech recognition not supported";
+    return;
+  }
+
+  const recognition = new Recognition();
+
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  statusText.innerText = "Listening...";
+
+  recognition.onresult = function(event) {
+
+    const command =
+      event.results[0][0].transcript.toLowerCase();
+
+    commandText.innerText = "You: " + command;
+
+    processCommand(command);
+  };
+
+  recognition.onerror = function() {
+    statusText.innerText = "Microphone error. Try again.";
+  };
+
+  recognition.onend = function() {
+    if (statusText.innerText === "Listening...") {
+      statusText.innerText = "System Ready";
+    }
+  };
+
+  recognition.start();
+}
+
+function processCommand(command) {
+
+  statusText.innerText = "Processing...";
+
+  if (command.includes("hello")) {
+
+    speak("Hello Shyam. How can I help you?");
+  }
+
+  else if (command.includes("time")) {
+
+    const time = new Date().toLocaleTimeString();
+
+    speak("The current time is " + time);
+  }
+
+  else if (command.includes("date")) {
+
+    const date = new Date().toDateString();
+
+    speak("Today's date is " + date);
+  }
+
+  else if (
+    command.includes("your name") ||
+    command.includes("who are you")
+  ) {
+
+    speak("I am Jarvis, your personal assistant.");
+  }
+
+  else if (command.includes("open youtube")) {
+
+    speak("Opening YouTube");
+
+    window.open("https://www.youtube.com", "_blank");
+  }
+
+  else if (command.includes("open google")) {
+
+    speak("Opening Google");
+
+    window.open("https://www.google.com", "_blank");
+  }
+
+  else {
+
+    speak("Sorry Shyam. I don't know this command yet.");
+  }
+
+  statusText.innerText = "System Ready";
+}
+
+</script>
+
+</body>
+</html>
