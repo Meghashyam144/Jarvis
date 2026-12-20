@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JARVIS AI Assistant</title>
 
@@ -9,20 +10,18 @@
 body {
   background: #06111f;
   color: white;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 15px;
 }
-
 h1 {
   color: #00e5ff;
   font-size: 35px;
   letter-spacing: 4px;
 }
-
 .circle {
-  width: 150px;
-  height: 150px;
+  width: 145px;
+  height: 145px;
   border: 3px solid #00e5ff;
   border-radius: 50%;
   margin: 35px auto;
@@ -32,27 +31,18 @@ h1 {
   font-size: 55px;
   box-shadow: 0 0 25px #00e5ff;
 }
-
 button {
   background: #00e5ff;
   border: none;
   border-radius: 30px;
-  padding: 15px 30px;
+  padding: 15px 25px;
   font-size: 17px;
   font-weight: bold;
   margin: 10px;
 }
-
-#status {
-  color: #00e5ff;
-  margin: 20px;
-}
-
-#reply {
-  color: #b8eaff;
-  margin: 20px;
-  font-size: 18px;
-}
+#status { color: #00e5ff; margin: 20px; }
+#reply { color: #b8eaff; margin: 20px; font-size: 18px; }
+#command { color: #aaa; }
 </style>
 </head>
 
@@ -65,30 +55,80 @@ button {
 
 <h3 id="status">System Ready</h3>
 
-<button onclick="startListening()">
-🎤 Speak to JARVIS
-</button>
+<button onclick="startListening()">🎤 Speak to JARVIS</button>
 
 <p id="command">Your command appears here</p>
 <p id="reply">Waiting for your command...</p>
 
 <script>
 
+const AI_URL =
+"https://jarvis-ai.vijaykumargajja999.workers.dev/";
+
 const statusText = document.getElementById("status");
 const commandText = document.getElementById("command");
 const replyText = document.getElementById("reply");
 
-function speak(message) {
+let history = [];
 
+function speak(message) {
   window.speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(message);
+
   speech.lang = "en-IN";
   speech.rate = 1;
 
   window.speechSynthesis.speak(speech);
 
-  replyText.innerText = message;
+  replyText.innerText = "JARVIS: " + message;
+}
+
+async function askAI(message) {
+
+  statusText.innerText = "JARVIS AI thinking...";
+
+  try {
+
+    const response = await fetch(AI_URL, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        message: message,
+        history: history
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "AI request failed");
+    }
+
+    const answer = data.reply;
+
+    history.push(
+      { role: "user", content: message },
+      { role: "assistant", content: answer }
+    );
+
+    history = history.slice(-10);
+
+    speak(answer);
+
+  } catch (error) {
+
+    console.error(error);
+
+    speak("Sorry, I could not connect to my AI brain.");
+
+  }
+
+  statusText.innerText = "System Ready";
 }
 
 function startListening() {
@@ -98,8 +138,7 @@ function startListening() {
     window.webkitSpeechRecognition;
 
   if (!Recognition) {
-    statusText.innerText =
-      "Speech recognition not supported";
+    statusText.innerText = "Speech recognition not supported";
     return;
   }
 
@@ -114,17 +153,17 @@ function startListening() {
   recognition.onresult = function(event) {
 
     const command =
-      event.results[0][0].transcript.toLowerCase();
+      event.results[0][0].transcript;
 
     commandText.innerText = "You: " + command;
 
     processCommand(command);
+
   };
 
   recognition.onerror = function(event) {
-  statusText.innerText = "Error: " + event.error;
-  replyText.innerText = "Details: " + event.error;
-};
+    statusText.innerText = "Microphone error: " + event.error;
+  };
 
   recognition.onend = function() {
     if (statusText.innerText === "Listening...") {
@@ -137,58 +176,42 @@ function startListening() {
 
 function processCommand(command) {
 
-  statusText.innerText = "Processing...";
+  const text = command.toLowerCase().trim();
 
-  if (command.includes("hello")) {
-
-    speak("Hello Shyam. How can I help you?");
-  }
-
-  else if (command.includes("time")) {
-
-    const time = new Date().toLocaleTimeString();
-
-    speak("The current time is " + time);
-  }
-
-  else if (command.includes("date")) {
-
-    const date = new Date().toDateString();
-
-    speak("Today's date is " + date);
-  }
-
-  else if (
-    command.includes("your name") ||
-    command.includes("who are you")
-  ) {
-
-    speak("I am Jarvis, your personal assistant.");
-  }
-
-  else if (command.includes("open youtube")) {
-
+  if (text.includes("open youtube")) {
     speak("Opening YouTube");
-
     window.open("https://www.youtube.com", "_blank");
+    return;
   }
 
-  else if (command.includes("open google")) {
-
+  if (text.includes("open google")) {
     speak("Opening Google");
-
     window.open("https://www.google.com", "_blank");
+    return;
   }
 
-  else {
-
-    speak("Sorry Shyam. I don't know this command yet.");
+  if (text.includes("time")) {
+    speak("The current time is " +
+      new Date().toLocaleTimeString());
+    return;
   }
 
-  statusText.innerText = "System Ready";
+  if (text.includes("date")) {
+    speak("Today's date is " +
+      new Date().toDateString());
+    return;
+  }
+
+  if (text.includes("your name") ||
+      text.includes("who are you")) {
+    speak("I am JARVIS, your personal assistant.");
+    return;
+  }
+
+  askAI(command);
 }
 
 </script>
-
 </body>
 </html>
+ 
