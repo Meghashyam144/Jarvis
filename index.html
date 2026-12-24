@@ -69,7 +69,7 @@ const statusText = document.getElementById("status");
 const commandText = document.getElementById("command");
 const replyText = document.getElementById("reply");
 
-let history = [];
+let history = JSON.parse(localStorage.getItem("jarvis_history") || "[]");
 
 function speak(message) {
   window.speechSynthesis.cancel();
@@ -112,9 +112,11 @@ async function askAI(message) {
     const answer = data.reply;
 
     history.push(
-      { role: "user", content: message },
-      { role: "assistant", content: answer }
-    );
+  { role: "user", content: message },
+  { role: "assistant", content: answer }
+);
+
+localStorage.setItem("jarvis_history", JSON.stringify(history));
 
     history = history.slice(-10);
 
