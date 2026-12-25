@@ -4,11 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS AI Assistant</title>
-
+<title>JARVIS AI</title>
 
 <style>
-  
 * {
   box-sizing: border-box;
 }
@@ -16,38 +14,37 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 22px 16px;
-  background:
-    radial-gradient(ellipse at center, #092e4a 0%, #041526 48%, #010711 100%);
-  color: #dffaff;
+  padding: 20px 15px;
+  background: radial-gradient(ellipse at center, #0b304b, #041526 55%, #010711);
+  color: #e5faff;
   font-family: Arial, sans-serif;
 }
 
 .app {
-  width: 100%;
   max-width: 650px;
+  width: 100%;
   margin: auto;
 }
 
 header {
   text-align: center;
-  padding: 12px 0 20px;
+  padding: 15px 0;
   border-bottom: 1px solid #164967;
 }
 
 h1 {
-  margin: 0;
   color: #50eaff;
   font-size: 30px;
-  letter-spacing: 8px;
+  letter-spacing: 7px;
   text-shadow: 0 0 18px #00cfff;
+  margin: 0;
 }
 
 .subtitle {
   color: #719eb8;
   font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 9px;
+  letter-spacing: 2px;
+  margin-top: 10px;
 }
 
 .system-label {
@@ -55,15 +52,14 @@ h1 {
   font-size: 11px;
   letter-spacing: 3px;
   text-align: center;
-  margin-top: 24px;
+  margin-top: 25px;
 }
 
 .core-area {
-  height: 290px;
+  height: 270px;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .core {
@@ -76,8 +72,7 @@ h1 {
   position: relative;
   background: radial-gradient(circle, #1b668b, #06233b 65%, #03101e);
   border: 2px solid #55eaff;
-  box-shadow: 0 0 25px #00cfff,
-              inset 0 0 35px #00bfff;
+  box-shadow: 0 0 25px #00cfff, inset 0 0 35px #00bfff;
   animation: pulse 3s infinite ease-in-out;
 }
 
@@ -105,9 +100,9 @@ h1 {
 
 .core-inner {
   color: #a8f8ff;
-  font-size: 34px;
+  font-size: 25px;
   font-weight: bold;
-  letter-spacing: 4px;
+  letter-spacing: 2px;
   text-shadow: 0 0 20px #00dfff;
 }
 
@@ -123,7 +118,7 @@ h1 {
 }
 
 .panel {
-  background: rgba(5, 35, 57, 0.78);
+  background: rgba(5, 35, 57, 0.85);
   border: 1px solid #176080;
   border-radius: 15px;
   padding: 15px;
@@ -155,7 +150,7 @@ h1 {
 #reply {
   color: #e1f8ff;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 0;
@@ -187,7 +182,7 @@ h1 {
 button {
   border: 1px solid #65edff;
   border-radius: 12px;
-  padding: 13px 16px;
+  padding: 13px 17px;
   background: linear-gradient(135deg, #00dfff, #0084c5);
   color: #001522;
   font-weight: bold;
@@ -202,8 +197,13 @@ button {
   padding: 14px 25px;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 button:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .footer {
@@ -215,31 +215,68 @@ button:active {
 }
 
 @media (max-width: 400px) {
-  h1 {
-    font-size: 25px;
-  }
-
-  .input-area button {
-    padding: 12px;
-  }
+  h1 { font-size: 25px; }
+  .input-area button { padding: 12px; }
 }
 </style>
-
 </head>
 
 <body>
 
-<h1>J.A.R.V.I.S</h1>
-<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+<div class="app">
 
-<div class="circle">🤖</div>
+  <header>
+    <h1>J.A.R.V.I.S.</h1>
+    <div class="subtitle">
+      JUST A RATHER VERY INTELLIGENT SYSTEM
+    </div>
+  </header>
 
-<h3 id="status">System Ready</h3>
+  <div class="system-label">
+    ● PERSONAL AI SYSTEM
+  </div>
 
-<button onclick="startListening()">🎤 Speak to JARVIS</button>
+  <div class="core-area">
+    <div class="core">
+      <div class="core-inner">J.A.R.V.I.S</div>
+    </div>
+  </div>
 
-<p id="command">Your command appears here</p>
-<p id="reply">Waiting for your command...</p>
+  <div class="panel">
+    <div class="panel-title">SYSTEM STATUS</div>
+    <h3 id="status">SYSTEM READY</h3>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">CONVERSATION TERMINAL</div>
+
+    <p id="command">Awaiting your command...</p>
+
+    <p id="reply">
+      JARVIS is online. How may I assist you?
+    </p>
+  </div>
+
+  <form class="input-area" id="chatForm">
+    <input
+      id="textInput"
+      type="text"
+      placeholder="Ask JARVIS anything..."
+      autocomplete="off"
+      required
+    >
+    <button id="sendButton" type="submit">SEND</button>
+  </form>
+
+  <button class="voice-button" id="voiceButton" type="button">
+    🎤 ACTIVATE VOICE
+  </button>
+
+  <div class="footer">
+    JARVIS AI CORE • SECURE CONNECTION
+  </div>
+
+</div>
 
 <script>
 
@@ -249,25 +286,70 @@ const AI_URL =
 const statusText = document.getElementById("status");
 const commandText = document.getElementById("command");
 const replyText = document.getElementById("reply");
+const textInput = document.getElementById("textInput");
+const chatForm = document.getElementById("chatForm");
+const sendButton = document.getElementById("sendButton");
+const voiceButton = document.getElementById("voiceButton");
 
-let history = JSON.parse(localStorage.getItem("jarvis_history") || "[]");
+let history = [];
 
+try {
+  history = JSON.parse(
+    localStorage.getItem("jarvis_history") || "[]"
+  );
+
+  if (!Array.isArray(history)) history = [];
+} catch (error) {
+  history = [];
+}
+
+let busy = false;
+
+// Remove Markdown symbols before speaking
+function cleanSpeech(message) {
+  return message
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/```[\s\S]*?```/g, "Code block omitted.")
+    .replace(/[*_~`#>]/g, "")
+    .replace(/^\s*[-+]\s+/gm, "")
+    .replace(/^\s*\d+\.\s+/gm, "")
+    .trim();
+}
+
+// Voice output
 function speak(message) {
+
   window.speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(message);
+  const cleanMessage = cleanSpeech(message);
+
+  replyText.textContent = "JARVIS: " + message;
+
+  const speech = new SpeechSynthesisUtterance(cleanMessage);
 
   speech.lang = "en-IN";
   speech.rate = 1;
 
-  window.speechSynthesis.speak(speech);
+  speech.onstart = function() {
+    statusText.textContent = "JARVIS SPEAKING...";
+  };
 
-  replyText.innerText = "JARVIS: " + message;
+  speech.onend = function() {
+    statusText.textContent = "SYSTEM READY";
+  };
+
+  speech.onerror = function() {
+    statusText.textContent = "SYSTEM READY";
+  };
+
+  window.speechSynthesis.speak(speech);
 }
 
+// AI connection
 async function askAI(message) {
 
-  statusText.innerText = "JARVIS AI thinking...";
+  statusText.textContent = "JARVIS THINKING...";
+  replyText.textContent = "Processing your request...";
 
   try {
 
@@ -280,7 +362,7 @@ async function askAI(message) {
 
       body: JSON.stringify({
         message: message,
-        history: history
+        history: history.slice(-10)
       })
     });
 
@@ -292,14 +374,21 @@ async function askAI(message) {
 
     const answer = data.reply;
 
-    history.push(
-  { role: "user", content: message },
-  { role: "assistant", content: answer }
-);
+    if (typeof answer !== "string") {
+      throw new Error("Invalid AI response");
+    }
 
-localStorage.setItem("jarvis_history", JSON.stringify(history));
+    history.push(
+      { role: "user", content: message },
+      { role: "assistant", content: answer }
+    );
 
     history = history.slice(-10);
+
+    localStorage.setItem(
+      "jarvis_history",
+      JSON.stringify(history)
+    );
 
     speak(answer);
 
@@ -310,56 +399,14 @@ localStorage.setItem("jarvis_history", JSON.stringify(history));
     speak("Sorry, I could not connect to my AI brain.");
 
   }
-
-  statusText.innerText = "System Ready";
 }
 
-function startListening() {
-
-  const Recognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if (!Recognition) {
-    statusText.innerText = "Speech recognition not supported";
-    return;
-  }
-
-  const recognition = new Recognition();
-
-  recognition.lang = "en-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  statusText.innerText = "Listening...";
-
-  recognition.onresult = function(event) {
-
-    const command =
-      event.results[0][0].transcript;
-
-    commandText.innerText = "You: " + command;
-
-    processCommand(command);
-
-  };
-
-  recognition.onerror = function(event) {
-    statusText.innerText = "Microphone error: " + event.error;
-  };
-
-  recognition.onend = function() {
-    if (statusText.innerText === "Listening...") {
-      statusText.innerText = "System Ready";
-    }
-  };
-
-  recognition.start();
-}
-
-function processCommand(command) {
+// Process voice and text commands
+async function processCommand(command) {
 
   const text = command.toLowerCase().trim();
+
+  if (!text) return;
 
   if (text.includes("open youtube")) {
     speak("Opening YouTube");
@@ -391,10 +438,96 @@ function processCommand(command) {
     return;
   }
 
-  askAI(command);
+  await askAI(command);
 }
 
+// Text input
+chatForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const message = textInput.value.trim();
+
+  if (!message || busy) return;
+
+  busy = true;
+  sendButton.disabled = true;
+
+  commandText.textContent = "You: " + message;
+  textInput.value = "";
+
+  await processCommand(message);
+
+  busy = false;
+  sendButton.disabled = false;
+  textInput.focus();
+
+});
+
+// Voice input
+function startListening() {
+
+  if (busy) return;
+
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    statusText.textContent =
+      "SPEECH RECOGNITION NOT SUPPORTED";
+    return;
+  }
+
+  const recognition = new Recognition();
+
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  statusText.textContent = "LISTENING...";
+
+  recognition.onresult = async function(event) {
+
+    const command =
+      event.results[0][0].transcript;
+
+    commandText.textContent = "You: " + command;
+
+    busy = true;
+    sendButton.disabled = true;
+    voiceButton.disabled = true;
+
+    await processCommand(command);
+
+    busy = false;
+    sendButton.disabled = false;
+    voiceButton.disabled = false;
+
+  };
+
+  recognition.onerror = function(event) {
+    statusText.textContent =
+      "MICROPHONE ERROR: " + event.error;
+    voiceButton.disabled = false;
+  };
+
+  recognition.onend = function() {
+    if (statusText.textContent === "LISTENING...") {
+      statusText.textContent = "SYSTEM READY";
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    statusText.textContent = "MICROPHONE UNAVAILABLE";
+  }
+}
+
+voiceButton.addEventListener("click", startListening);
+
 </script>
+
 </body>
 </html>
- 
