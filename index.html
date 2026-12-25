@@ -6,44 +6,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JARVIS AI Assistant</title>
 
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #06111f;
-  color: white;
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 18px;
+  background:
+    radial-gradient(ellipse at 50% 38%, #103d61 0%, #071b30 42%, #020812 100%);
+  color: #eafaff;
   font-family: Arial, sans-serif;
   text-align: center;
-  padding: 25px 15px;
+  overflow-x: hidden;
 }
+
 h1 {
-  color: #00e5ff;
-  font-size: 35px;
+  color: #55eaff;
+  font-size: 32px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px #00cfff;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #6eabc5;
+  font-size: 10px;
   letter-spacing: 4px;
 }
+
 .circle {
-  width: 145px;
-  height: 145px;
-  border: 3px solid #00e5ff;
+  width: 190px;
+  height: 190px;
+  margin: 55px auto 35px;
   border-radius: 50%;
-  margin: 35px auto;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   font-size: 55px;
-  box-shadow: 0 0 25px #00e5ff;
+  color: #8ff5ff;
+  background: radial-gradient(circle, #164b70 0%, #071b30 65%, #020812 100%);
+  border: 2px solid #35eaff;
+  box-shadow:
+    0 0 15px #00d9ff,
+    0 0 40px #0077aa,
+    inset 0 0 35px #00bfff;
+  animation: corePulse 3s infinite ease-in-out;
 }
+
+.circle::before,
+.circle::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #00d9ff;
+}
+
+.circle::before {
+  inset: -13px;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: rotate 7s linear infinite;
+}
+
+.circle::after {
+  inset: -25px;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: rotate 10s linear infinite reverse;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+  50% {
+    box-shadow: 0 0 30px #00d9ff,
+      0 0 65px #0077aa,
+      inset 0 0 45px #00bfff;
+  }
+}
+
+#status {
+  color: #48eaff;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin: 35px 0 20px;
+}
+
+#reply {
+  color: #c4edff;
+  margin: 20px auto;
+  max-width: 650px;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgba(10, 43, 67, 0.65);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  border-radius: 15px;
+  padding: 15px;
+}
+
+#command {
+  color: #a8c8d8;
+}
+
 button {
-  background: #00e5ff;
-  border: none;
+  background: linear-gradient(135deg, #00d9ff, #0089c9);
+  color: #001522;
+  border: 1px solid #70edff;
   border-radius: 30px;
-  padding: 15px 25px;
-  font-size: 17px;
+  padding: 14px 25px;
+  font-size: 15px;
   font-weight: bold;
   margin: 10px;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.35);
 }
-#status { color: #00e5ff; margin: 20px; }
-#reply { color: #b8eaff; margin: 20px; font-size: 18px; }
-#command { color: #aaa; }
+
+button:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 25px 14px;
+  }
+
+  .circle {
+    width: 165px;
+    height: 165px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+}
 </style>
+
 </head>
 
 <body>
