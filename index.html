@@ -286,16 +286,30 @@ async function processCommand(message){
  }
 
  // YouTube search
- let match=text.match(/(?:search|find)\s+(?:for\s+)?(.+?)\s+(?:on|in)\s+youtube/i);
- if(!match)match=text.match(/youtube\s+(?:search|for)\s+(.+)/i);
- if(!match)match=text.match(/(?:play|find)\s+(.+?)\s+on\s+youtube/i);
+ // YouTube search commands
+let match = text.match(
+  /(?:open\s+)?youtube(?:\s+and)?\s+(?:search|find)\s+(?:for\s+)?(.+)/i
+);
 
- if(match){
-  const query=match[1].trim();
+if (!match) {
+  match = text.match(
+    /(?:search|find)\s+(.+?)\s+(?:on|in)\s+youtube/i
+  );
+}
+
+if (!match) {
+  match = text.match(
+    /(?:play|find)\s+(.+?)\s+on\s+youtube/i
+  );
+}
+
+if (match) {
+  const query = match[1].trim();
   youtubeSearch(query);
-  speak("Searching YouTube for "+query+". Please select a video.");
+  speak("Searching YouTube for " + query +
+        ". Please select a video.");
   return;
- }
+}
 
  // Google homepage
  if(lower==="open google"){
