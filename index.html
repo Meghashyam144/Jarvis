@@ -8,6 +8,7 @@
 
 
 <style>
+  
 * {
   box-sizing: border-box;
 }
@@ -15,137 +16,211 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 25px 18px;
+  padding: 22px 16px;
   background:
-    radial-gradient(ellipse at 50% 38%, #103d61 0%, #071b30 42%, #020812 100%);
-  color: #eafaff;
+    radial-gradient(ellipse at center, #092e4a 0%, #041526 48%, #010711 100%);
+  color: #dffaff;
   font-family: Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
   text-align: center;
-  overflow-x: hidden;
+  padding: 12px 0 20px;
+  border-bottom: 1px solid #164967;
 }
 
 h1 {
-  color: #55eaff;
-  font-size: 32px;
-  letter-spacing: 7px;
-  text-shadow: 0 0 15px #00cfff;
-  margin-bottom: 5px;
+  margin: 0;
+  color: #50eaff;
+  font-size: 30px;
+  letter-spacing: 8px;
+  text-shadow: 0 0 18px #00cfff;
 }
 
 .subtitle {
-  color: #6eabc5;
+  color: #719eb8;
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
+  margin-top: 9px;
 }
 
-.circle {
-  width: 190px;
-  height: 190px;
-  margin: 55px auto 35px;
+.system-label {
+  color: #48eaff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.core-area {
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.core {
+  width: 155px;
+  height: 155px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  font-size: 55px;
-  color: #8ff5ff;
-  background: radial-gradient(circle, #164b70 0%, #071b30 65%, #020812 100%);
-  border: 2px solid #35eaff;
-  box-shadow:
-    0 0 15px #00d9ff,
-    0 0 40px #0077aa,
-    inset 0 0 35px #00bfff;
-  animation: corePulse 3s infinite ease-in-out;
+  background: radial-gradient(circle, #1b668b, #06233b 65%, #03101e);
+  border: 2px solid #55eaff;
+  box-shadow: 0 0 25px #00cfff,
+              inset 0 0 35px #00bfff;
+  animation: pulse 3s infinite ease-in-out;
 }
 
-.circle::before,
-.circle::after {
+.core::before,
+.core::after {
   content: "";
   position: absolute;
   border-radius: 50%;
-  border: 1px solid #00d9ff;
+  border: 1px solid #42eaff;
 }
 
-.circle::before {
-  inset: -13px;
-  border-top-color: transparent;
-  border-bottom-color: transparent;
-  animation: rotate 7s linear infinite;
-}
-
-.circle::after {
-  inset: -25px;
+.core::before {
+  inset: -18px;
   border-left-color: transparent;
   border-right-color: transparent;
-  animation: rotate 10s linear infinite reverse;
+  animation: spin 7s linear infinite;
 }
 
-@keyframes rotate {
+.core::after {
+  inset: -31px;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: spin 10s linear infinite reverse;
+}
+
+.core-inner {
+  color: #a8f8ff;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px #00dfff;
+}
+
+@keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-@keyframes corePulse {
+@keyframes pulse {
   50% {
-    box-shadow: 0 0 30px #00d9ff,
-      0 0 65px #0077aa,
-      inset 0 0 45px #00bfff;
+    box-shadow: 0 0 45px #00dfff,
+                inset 0 0 50px #00bfff;
   }
 }
 
-#status {
-  color: #48eaff;
-  font-size: 13px;
-  letter-spacing: 3px;
-  margin: 35px 0 20px;
-}
-
-#reply {
-  color: #c4edff;
-  margin: 20px auto;
-  max-width: 650px;
-  font-size: 16px;
-  line-height: 1.7;
-  text-align: left;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  background: rgba(10, 43, 67, 0.65);
-  border: 1px solid rgba(0, 210, 255, 0.25);
+.panel {
+  background: rgba(5, 35, 57, 0.78);
+  border: 1px solid #176080;
   border-radius: 15px;
   padding: 15px;
+  margin: 14px 0;
+  box-shadow: 0 0 15px rgba(0, 190, 255, 0.08);
+}
+
+.panel-title {
+  color: #48eaff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+#status {
+  color: #72edff;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 0;
 }
 
 #command {
-  color: #a8c8d8;
+  color: #9cc9dd;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#reply {
+  color: #e1f8ff;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#textInput {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #247a9d;
+  outline: none;
+  background: #071c2d;
+  color: white;
+  font-size: 15px;
+}
+
+#textInput:focus {
+  border-color: #48eaff;
+  box-shadow: 0 0 12px #007ca5;
 }
 
 button {
-  background: linear-gradient(135deg, #00d9ff, #0089c9);
+  border: 1px solid #65edff;
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #00dfff, #0084c5);
   color: #001522;
-  border: 1px solid #70edff;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.voice-button {
+  display: block;
+  margin: 14px auto;
   border-radius: 30px;
   padding: 14px 25px;
-  font-size: 15px;
-  font-weight: bold;
-  margin: 10px;
-  box-shadow: 0 0 15px rgba(0, 217, 255, 0.35);
 }
 
 button:active {
   transform: scale(0.96);
 }
 
-@media (max-width: 480px) {
-  body {
-    padding: 25px 14px;
-  }
+.footer {
+  text-align: center;
+  color: #527d94;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 25px 0;
+}
 
-  .circle {
-    width: 165px;
-    height: 165px;
-  }
-
+@media (max-width: 400px) {
   h1 {
-    font-size: 27px;
+    font-size: 25px;
+  }
+
+  .input-area button {
+    padding: 12px;
   }
 }
 </style>
