@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03101f">
-<title>JARVIS 3.0</title>
+<title>JARVIS MAX</title>
 
 <style>
 *{box-sizing:border-box}
@@ -14,16 +14,19 @@ body{
  color:#dffaff;font-family:Arial,sans-serif;
  background:radial-gradient(ellipse at 50% 35%,#103d5c,#061729 55%,#010711);
 }
-.app{max-width:680px;margin:auto}
-header{text-align:center;padding:12px;border-bottom:1px solid #17506b}
-h1{margin:0;color:#52eaff;letter-spacing:8px;font-size:30px;text-shadow:0 0 20px #00cfff}
+.app{max-width:720px;margin:auto}
+header{text-align:center;padding:15px;border-bottom:1px solid #17506b}
+h1{
+ margin:0;color:#52eaff;letter-spacing:8px;font-size:30px;
+ text-shadow:0 0 20px #00cfff
+}
 .sub{color:#75a9c0;font-size:10px;letter-spacing:3px;margin-top:9px}
 .status{
  text-align:center;color:#4deaff;font-size:12px;
  letter-spacing:3px;margin:20px 0
 }
 .reactor{
- width:175px;height:175px;margin:35px auto 42px;
+ width:155px;height:155px;margin:30px auto 40px;
  border-radius:50%;display:grid;place-items:center;
  position:relative;
  background:radial-gradient(circle,#17658a,#08243b 65%,#03101e);
@@ -34,25 +37,49 @@ h1{margin:0;color:#52eaff;letter-spacing:8px;font-size:30px;text-shadow:0 0 20px
 .reactor:before,.reactor:after{
  content:"";position:absolute;border-radius:50%;border:1px solid #42eaff
 }
-.reactor:before{inset:-15px;border-left-color:transparent;border-right-color:transparent;animation:spin 6s linear infinite}
-.reactor:after{inset:-28px;border-top-color:transparent;border-bottom-color:transparent;animation:spin 9s linear infinite reverse}
-.reactor span{font-size:27px;font-weight:bold;letter-spacing:3px;color:#b4faff;text-shadow:0 0 18px #00eaff}
+.reactor:before{
+ inset:-15px;border-left-color:transparent;
+ border-right-color:transparent;animation:spin 6s linear infinite
+}
+.reactor:after{
+ inset:-28px;border-top-color:transparent;
+ border-bottom-color:transparent;animation:spin 9s linear infinite reverse
+}
+.reactor span{
+ font-size:23px;font-weight:bold;letter-spacing:2px;
+ color:#b4faff;text-shadow:0 0 18px #00eaff
+}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 55px #00dfff,inset 0 0 55px #00bfff}}
+@keyframes pulse{
+ 50%{box-shadow:0 0 55px #00dfff,inset 0 0 55px #00bfff}
+}
 .panel{
- background:rgba(5,32,52,.88);border:1px solid #176080;
+ background:rgba(5,32,52,.9);border:1px solid #176080;
  border-radius:15px;padding:15px;margin:13px 0;
  box-shadow:0 0 18px #00aaff12
 }
-.caption{color:#50dff5;font-size:11px;letter-spacing:2px;margin-bottom:12px}
-#status{color:#7af1ff;text-align:center;font-size:13px;letter-spacing:2px;margin:0}
+.caption{
+ color:#50dff5;font-size:11px;letter-spacing:2px;margin-bottom:12px
+}
+#status{
+ color:#7af1ff;text-align:center;font-size:13px;
+ letter-spacing:2px;margin:0
+}
 #chat{
- min-height:110px;max-height:340px;overflow-y:auto;
+ min-height:110px;max-height:420px;overflow-y:auto;
  display:flex;flex-direction:column;gap:12px
 }
-.message{padding:11px 13px;border-radius:12px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
-.user{align-self:flex-end;background:#075273;border:1px solid #1688ad;max-width:90%}
-.assistant{align-self:stretch;background:#0a2539;border:1px solid #174963}
+.message{
+ padding:11px 13px;border-radius:12px;line-height:1.55;
+ overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px
+}
+.user{
+ align-self:flex-end;background:#075273;
+ border:1px solid #1688ad;max-width:90%
+}
+.assistant{
+ align-self:stretch;background:#0a2539;border:1px solid #174963
+}
 .controls{display:flex;gap:8px;margin-top:13px}
 input,select{
  background:#061a2b;color:#e9fbff;border:1px solid #26718e;
@@ -65,11 +92,33 @@ button{
  color:#001522;border:1px solid #8af4ff;border-radius:11px;
  padding:12px 16px;font-weight:bold;cursor:pointer
 }
-button:disabled{opacity:.5}
-.voice{display:block;width:100%;margin-top:10px;border-radius:25px;padding:15px}
-.small{font-size:11px;color:#83a9bd;line-height:1.5}
-.footer{text-align:center;color:#527d94;font-size:10px;letter-spacing:2px;margin:20px}
-@media(max-width:380px){h1{font-size:25px}.reactor{width:150px;height:150px}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.voice{
+ display:block;width:100%;margin-top:10px;
+ border-radius:25px;padding:15px
+}
+.secondary{
+ background:#0b3851;color:#c8f8ff;border:1px solid #26718e
+}
+.buttonRow{display:flex;gap:8px;margin-top:10px}
+.buttonRow button{flex:1}
+.small{font-size:11px;color:#83a9bd;line-height:1.6}
+.settingLabel{
+ display:block;color:#9bd9e8;font-size:12px;margin-top:15px
+}
+input[type="range"]{width:100%;padding:0;margin-top:9px}
+.rangeLine{
+ display:flex;justify-content:space-between;
+ color:#83a9bd;font-size:11px;margin-top:6px
+}
+.footer{
+ text-align:center;color:#527d94;font-size:10px;
+ letter-spacing:2px;margin:20px
+}
+@media(max-width:380px){
+ h1{font-size:25px}.reactor{width:140px;height:140px}
+ .controls{gap:5px}.controls button{padding:10px}
+}
 </style>
 </head>
 
@@ -92,35 +141,97 @@ button:disabled{opacity:.5}
 
 <div class="panel">
  <div class="caption">CONVERSATION TERMINAL</div>
- <div id="chat">
-  <div class="message assistant">
-   JARVIS online. How may I assist you?
-  </div>
- </div>
+ <div id="chat"></div>
 </div>
 
 <div class="panel">
  <div class="caption">COMMAND INPUT</div>
+
  <form id="chatForm" class="controls">
-  <input id="textInput" placeholder="Ask JARVIS anything..." autocomplete="off">
+  <input id="textInput"
+   placeholder="Ask JARVIS anything..."
+   autocomplete="off">
   <button id="sendButton" type="submit">SEND</button>
  </form>
 
  <button class="voice" id="voiceButton" type="button">
   🎙 ACTIVATE VOICE
  </button>
+</div>
 
- <div class="caption" style="margin-top:18px">VOICE LANGUAGE</div>
+<div class="panel">
+ <div class="caption">JARVIS VOICE STUDIO</div>
+
+ <label class="settingLabel" for="voicePack">
+  VOICE PERSONALITY
+ </label>
+ <select id="voicePack">
+  <option value="male-cinematic">Male · Cinematic (Default)</option>
+  <option value="male-natural">Male · Natural</option>
+  <option value="male-professional">Male · Professional</option>
+  <option value="female-natural">Female · Natural</option>
+  <option value="female-professional">Female · Professional</option>
+ </select>
+
+ <label class="settingLabel" for="language">
+  VOICE LANGUAGE
+ </label>
  <select id="language">
   <option value="en-IN">English (India)</option>
+  <option value="en-US">English (US)</option>
   <option value="te-IN">Telugu</option>
  </select>
- <p class="small">
-  Voice quality depends on the speech voices installed on your device.
+
+ <label class="settingLabel" for="voiceSelect">
+  AVAILABLE DEVICE VOICES
+ </label>
+ <select id="voiceSelect">
+  <option value="">Loading voices...</option>
+ </select>
+
+ <div class="buttonRow">
+  <button class="secondary" id="previewButton" type="button">
+   ▶ PREVIEW VOICE
+  </button>
+  <button class="secondary" id="stopButton" type="button">
+   ■ STOP
+  </button>
+ </div>
+
+ <label class="settingLabel" for="rate">
+  SPEAKING SPEED
+ </label>
+ <input id="rate" type="range" min="0.75" max="1.2"
+  step="0.05" value="0.88">
+ <div class="rangeLine">
+  <span>Slow</span><span id="rateValue">0.88</span><span>Fast</span>
+ </div>
+
+ <label class="settingLabel" for="pitch">
+  VOICE PITCH
+ </label>
+ <input id="pitch" type="range" min="0.65" max="1.4"
+  step="0.05" value="0.82">
+ <div class="rangeLine">
+  <span>Deep</span><span id="pitchValue">0.82</span><span>High</span>
+ </div>
+
+ <p class="small" id="voiceInfo">
+  Loading the voices available on this device...
  </p>
 </div>
 
-<div class="footer">JARVIS 3.0 • PERSONAL AI SYSTEM</div>
+<div class="panel">
+ <div class="caption">MEMORY SYSTEM</div>
+ <p class="small">
+  Conversation history is saved in this browser on this device.
+ </p>
+ <button class="secondary" id="clearHistoryButton" type="button">
+  CLEAR CONVERSATION HISTORY
+ </button>
+</div>
+
+<div class="footer">JARVIS MAX • PERSONAL AI SYSTEM</div>
 </div>
 
 <script>
@@ -129,295 +240,619 @@ button:disabled{opacity:.5}
 const AI_URL =
 "https://jarvis-ai.vijaykumargajja999.workers.dev/";
 
-const statusText=document.getElementById("status");
-const chat=document.getElementById("chat");
-const input=document.getElementById("textInput");
-const form=document.getElementById("chatForm");
-const sendButton=document.getElementById("sendButton");
-const voiceButton=document.getElementById("voiceButton");
-const language=document.getElementById("language");
+const statusText = document.getElementById("status");
+const chat = document.getElementById("chat");
+const input = document.getElementById("textInput");
+const form = document.getElementById("chatForm");
+const sendButton = document.getElementById("sendButton");
+const voiceButton = document.getElementById("voiceButton");
 
-let busy=false;
-let recognition=null;
-let history=[];
+const language = document.getElementById("language");
+const voicePack = document.getElementById("voicePack");
+const voiceSelect = document.getElementById("voiceSelect");
+const previewButton = document.getElementById("previewButton");
+const stopButton = document.getElementById("stopButton");
+const rate = document.getElementById("rate");
+const pitch = document.getElementById("pitch");
+const rateValue = document.getElementById("rateValue");
+const pitchValue = document.getElementById("pitchValue");
+const voiceInfo = document.getElementById("voiceInfo");
 
-try{
- history=JSON.parse(localStorage.getItem("jarvis_history")||"[]");
- if(!Array.isArray(history))history=[];
-}catch(e){history=[];}
+let busy = false;
+let recognition = null;
+let history = [];
+let availableVoices = [];
 
-history=history.filter(x=>
- x && ["user","assistant"].includes(x.role) &&
- typeof x.content==="string"
+const defaultSettings = {
+ pack: "male-cinematic",
+ language: "en-IN",
+ voiceURI: "",
+ rate: "0.88",
+ pitch: "0.82"
+};
+
+let voiceSettings = {...defaultSettings};
+
+try {
+ const saved = JSON.parse(
+  localStorage.getItem("jarvis_voice_settings") || "{}"
+ );
+ voiceSettings = {...defaultSettings, ...saved};
+} catch (e) {
+ console.warn("Voice settings unavailable", e);
+}
+
+try {
+ history = JSON.parse(
+  localStorage.getItem("jarvis_history") || "[]"
+ );
+ if (!Array.isArray(history)) history = [];
+} catch (e) {
+ history = [];
+}
+
+history = history.filter(x =>
+ x &&
+ ["user", "assistant"].includes(x.role) &&
+ typeof x.content === "string"
 ).slice(-10);
 
-function saveHistory(){
- try{
-  localStorage.setItem("jarvis_history",JSON.stringify(history));
- }catch(e){console.warn("Memory storage unavailable",e);}
+function saveHistory() {
+ try {
+  localStorage.setItem("jarvis_history", JSON.stringify(history));
+ } catch (e) {
+  console.warn("Memory storage unavailable", e);
+ }
 }
 
-function addMessage(role,text){
- const item=document.createElement("div");
- item.className="message "+role;
- item.textContent=text;
+function saveVoiceSettings() {
+ try {
+  localStorage.setItem(
+   "jarvis_voice_settings",
+   JSON.stringify(voiceSettings)
+  );
+ } catch (e) {
+  console.warn("Voice settings unavailable", e);
+ }
+}
+
+function addMessage(role, text) {
+ const item = document.createElement("div");
+ item.className = "message " + role;
+ item.textContent = text;
  chat.appendChild(item);
- chat.scrollTop=chat.scrollHeight;
+ chat.scrollTop = chat.scrollHeight;
 }
 
-function cleanSpeech(text){
- return text
- .replace(/\[([^\]]+)\]\([^)]+\)/g,"$1")
- .replace(/```[\s\S]*?```/g,"Code block omitted.")
- .replace(/\*\*|__|~~|[*_`#>]/g,"")
- .replace(/^\s*[-+]\s+/gm,"")
- .replace(/^\s*\d+\.\s+/gm,"")
- .replace(/https?:\/\/\S+/g,"")
- .trim();
+function renderHistory() {
+ chat.innerHTML = "";
+
+ if (history.length === 0) {
+  addMessage("assistant", "JARVIS online. How may I assist you?");
+  return;
+ }
+
+ history.forEach(item => {
+  addMessage(item.role, item.content);
+ });
 }
 
-function chooseVoice(lang){
- const voices=window.speechSynthesis.getVoices();
- const prefix=lang.toLowerCase().split("-")[0];
-
- return voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())
- ||voices.find(v=>v.lang.toLowerCase().startsWith(prefix))
- ||voices.find(v=>v.lang.toLowerCase().startsWith("en"))
- ||null;
+function cleanSpeech(text) {
+ return String(text)
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+  .replace(/```[\s\S]*?```/g, "Code block omitted.")
+  .replace(/`([^`]+)`/g, "$1")
+  .replace(/\*\*|__|~~|[*_#>]/g, "")
+  .replace(/^\s*[-+]\s+/gm, "")
+  .replace(/^\s*\d+\.\s+/gm, "")
+  .replace(/https?:\/\/\S+/g, "")
+  .trim();
 }
 
-function speak(text){
- if(!("speechSynthesis" in window))return;
+/* VOICE STUDIO */
+
+function getLanguagePrefix() {
+ return language.value.toLowerCase().split("-")[0];
+}
+
+function matchesLanguage(voice) {
+ return voice.lang.toLowerCase().startsWith(getLanguagePrefix());
+}
+
+function getGenderHint(voice) {
+ const name = voice.name.toLowerCase();
+
+ const femaleWords = [
+  "female", "woman", "zira", "samantha", "susan",
+  "karen", "moira", "tessa", "aria", "jenny",
+  "neerja", "heera"
+ ];
+
+ const maleWords = [
+  "male", "man", "david", "mark", "daniel",
+  "alex", "george", "guy", "james", "aaron",
+  "ravi", "prabhat"
+ ];
+
+ if (femaleWords.some(word => name.includes(word))) {
+  return "female";
+ }
+
+ if (maleWords.some(word => name.includes(word))) {
+  return "male";
+ }
+
+ return "unknown";
+}
+
+function getPackGender() {
+ return voicePack.value.startsWith("female") ? "female" : "male";
+}
+
+function getPackStyle() {
+ if (voicePack.value.includes("cinematic")) return "cinematic";
+ if (voicePack.value.includes("professional")) return "professional";
+ return "natural";
+}
+
+function findBestVoice() {
+ const matching = availableVoices.filter(matchesLanguage);
+
+ if (voiceSelect.value) {
+  const selected = availableVoices.find(
+   voice => voice.voiceURI === voiceSelect.value
+  );
+  if (selected) return selected;
+ }
+
+ const gender = getPackGender();
+
+ const matchingGender = matching.find(
+  voice => getGenderHint(voice) === gender
+ );
+
+ if (matchingGender) return matchingGender;
+
+ return matching[0] || availableVoices[0] || null;
+}
+
+function populateVoiceList() {
+ if (!("speechSynthesis" in window)) {
+  voiceInfo.textContent = "Speech synthesis is not supported by this browser.";
+  return;
+ }
+
+ availableVoices = window.speechSynthesis.getVoices();
+
+ const previousURI = voiceSelect.value || voiceSettings.voiceURI;
+ voiceSelect.innerHTML = "";
+
+ const matching = availableVoices.filter(matchesLanguage);
+ const voicesToShow = matching.length ? matching : availableVoices;
+
+ if (!voicesToShow.length) {
+  voiceSelect.add(new Option("No voices available", ""));
+  voiceInfo.textContent =
+   "No device voices found yet. Check your Android text-to-speech settings.";
+  return;
+ }
+
+ voicesToShow.forEach(voice => {
+  const option = new Option(
+   voice.name + " (" + voice.lang + ")",
+   voice.voiceURI
+  );
+  voiceSelect.add(option);
+ });
+
+ const savedExists = voicesToShow.some(
+  voice => voice.voiceURI === previousURI
+ );
+
+ if (savedExists) {
+  voiceSelect.value = previousURI;
+ } else {
+  const best = voicesToShow.find(
+   voice => getGenderHint(voice) === getPackGender()
+  ) || voicesToShow[0];
+
+  voiceSelect.value = best.voiceURI;
+ }
+
+ voiceSettings.voiceURI = voiceSelect.value;
+ saveVoiceSettings();
+
+ voiceInfo.textContent =
+  matching.length + " voice(s) available for " +
+  language.options[language.selectedIndex].text +
+  ". Voice names and quality depend on your device.";
+}
+
+function applyPackSettings() {
+ const style = getPackStyle();
+
+ if (style === "cinematic") {
+  rate.value = "0.88";
+  pitch.value = "0.82";
+ } else if (style === "professional") {
+  rate.value = "0.95";
+  pitch.value = "1.0";
+ } else {
+  rate.value = "1.0";
+  pitch.value = "1.0";
+ }
+
+ updateRangeLabels();
+ populateVoiceList();
+ saveSettingsFromControls();
+}
+
+function updateRangeLabels() {
+ rateValue.textContent = Number(rate.value).toFixed(2);
+ pitchValue.textContent = Number(pitch.value).toFixed(2);
+}
+
+function saveSettingsFromControls() {
+ voiceSettings.pack = voicePack.value;
+ voiceSettings.language = language.value;
+ voiceSettings.voiceURI = voiceSelect.value;
+ voiceSettings.rate = rate.value;
+ voiceSettings.pitch = pitch.value;
+ saveVoiceSettings();
+}
+
+function loadSettingsIntoControls() {
+ voicePack.value = voiceSettings.pack;
+ language.value = voiceSettings.language;
+ rate.value = voiceSettings.rate;
+ pitch.value = voiceSettings.pitch;
+ updateRangeLabels();
+}
+
+function speak(text) {
+ if (!("speechSynthesis" in window)) {
+  voiceInfo.textContent = "Speech output is not supported.";
+  return;
+ }
+
+ const spoken = cleanSpeech(text);
+ if (!spoken) return;
 
  window.speechSynthesis.cancel();
 
- const spoken=cleanSpeech(text);
- const utterance=new SpeechSynthesisUtterance(spoken);
- const lang=language.value;
+ const utterance = new SpeechSynthesisUtterance(spoken);
+ const selectedVoice = findBestVoice();
 
- utterance.lang=lang;
- utterance.rate=0.94;
- utterance.pitch=1.0;
- utterance.volume=1;
+ utterance.lang = language.value;
+ utterance.rate = Number(rate.value);
+ utterance.pitch = Number(pitch.value);
+ utterance.volume = 1;
 
- const voice=chooseVoice(lang);
- if(voice)utterance.voice=voice;
+ if (selectedVoice) {
+  utterance.voice = selectedVoice;
+  utterance.lang = selectedVoice.lang;
+ }
 
- utterance.onstart=()=>statusText.textContent="JARVIS SPEAKING...";
- utterance.onend=()=>statusText.textContent="SYSTEM READY";
- utterance.onerror=()=>statusText.textContent="SYSTEM READY";
+ utterance.onstart = () => {
+  statusText.textContent = "JARVIS SPEAKING...";
+ };
+
+ utterance.onend = () => {
+  statusText.textContent = "SYSTEM READY";
+ };
+
+ utterance.onerror = event => {
+  console.warn("Speech error:", event.error);
+  statusText.textContent = "VOICE OUTPUT ERROR";
+ };
 
  window.speechSynthesis.speak(utterance);
 }
 
-function setBusy(value){
- busy=value;
- sendButton.disabled=value;
- voiceButton.disabled=value;
+function previewVoice() {
+ let previewText;
+
+ if (language.value === "te-IN") {
+  previewText = "నమస్కారం. నేను జార్విస్. మీకు ఎలా సహాయం చేయగలను?";
+ } else {
+  previewText = "Hello. I am JARVIS. Your personal AI assistant is ready.";
+ }
+
+ speak(previewText);
 }
 
-async function askAI(message){
- statusText.textContent="JARVIS THINKING...";
- const payloadHistory=history.slice(-10);
+/* CHAT SYSTEM */
 
- try{
-  const response=await fetch(AI_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    message:message,
-    history:payloadHistory
+function setBusy(value) {
+ busy = value;
+ sendButton.disabled = value;
+ voiceButton.disabled = value;
+}
+
+async function askAI(message) {
+ statusText.textContent = "JARVIS THINKING...";
+
+ const payloadHistory = history.slice(-10);
+
+ try {
+  const response = await fetch(AI_URL, {
+   method: "POST",
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify({
+    message: message,
+    history: payloadHistory
    })
   });
 
-  const data=await response.json();
+  const data = await response.json();
 
-  if(!response.ok||!data.success||typeof data.reply!=="string"){
-   throw new Error(data.error||"AI request failed");
+  if (!response.ok || !data.success ||
+      typeof data.reply !== "string") {
+   throw new Error(data.error || "AI request failed");
   }
 
-  const answer=data.reply;
+  const answer = data.reply;
 
   history.push(
-   {role:"user",content:message},
-   {role:"assistant",content:answer}
+   {role: "user", content: message},
+   {role: "assistant", content: answer}
   );
 
-  history=history.slice(-10);
+  history = history.slice(-10);
   saveHistory();
 
-  addMessage("assistant",answer);
+  addMessage("assistant", answer);
   speak(answer);
 
- }catch(error){
+ } catch (error) {
   console.error(error);
-  addMessage("assistant","I couldn't connect to my AI brain. Please try again.");
-  statusText.textContent="CONNECTION ERROR";
+  addMessage(
+   "assistant",
+   "I couldn't connect to my AI brain. Please try again."
+  );
+  statusText.textContent = "CONNECTION ERROR";
  }
 }
 
-// Open a YouTube search page
-function youtubeSearch(query){
- const url="https://www.youtube.com/results?search_query="+
- encodeURIComponent(query);
+/* SUPPORTED BROWSER ACTIONS */
 
- window.open(url,"_blank","noopener");
- addMessage("assistant","Opening YouTube search results for: "+query);
+function youtubeSearch(query) {
+ const url =
+  "https://www.youtube.com/results?search_query=" +
+  encodeURIComponent(query);
+
+ window.open(url, "_blank", "noopener");
+ addMessage("assistant", "Opening YouTube search results for: " + query);
 }
 
-// Open a Google search page
-function webSearch(query){
- const url="https://www.google.com/search?q="+encodeURIComponent(query);
- window.open(url,"_blank","noopener");
- addMessage("assistant","Opening Google search results for: "+query);
+function webSearch(query) {
+ const url =
+  "https://www.google.com/search?q=" +
+  encodeURIComponent(query);
+
+ window.open(url, "_blank", "noopener");
+ addMessage("assistant", "Opening Google search results for: " + query);
 }
 
-async function processCommand(message){
- const text=message.trim();
- const lower=text.toLowerCase();
+async function processCommand(message) {
+ const text = message.trim();
+ const lower = text.toLowerCase();
 
- if(!text)return;
+ if (!text) return;
 
- // YouTube homepage
- if(lower==="open youtube"||lower==="launch youtube"){
-  window.open("https://www.youtube.com","_blank","noopener");
-  const reply="Opening YouTube.";
-  addMessage("assistant",reply);speak(reply);return;
+ if (lower === "open youtube" || lower === "launch youtube") {
+  window.open("https://www.youtube.com", "_blank", "noopener");
+  const reply = "Opening YouTube.";
+  addMessage("assistant", reply);
+  speak(reply);
+  return;
  }
 
- // YouTube search
- // YouTube search commands
-let match = text.match(
+ let match = text.match(
   /(?:open\s+)?youtube(?:\s+and)?\s+(?:search|find)\s+(?:for\s+)?(.+)/i
-);
+ );
 
-if (!match) {
+ if (!match) {
   match = text.match(
-    /(?:search|find)\s+(.+?)\s+(?:on|in)\s+youtube/i
+   /(?:search|find)\s+(.+?)\s+(?:on|in)\s+youtube/i
   );
-}
+ }
 
-if (!match) {
+ if (!match) {
   match = text.match(
-    /(?:play|find)\s+(.+?)\s+on\s+youtube/i
+   /(?:play|find)\s+(.+?)\s+on\s+youtube/i
   );
-}
+ }
 
-if (match) {
+ if (match) {
   const query = match[1].trim();
   youtubeSearch(query);
   speak("Searching YouTube for " + query +
-        ". Please select a video.");
+   ". Please select a video.");
   return;
-}
-
- // Google homepage
- if(lower==="open google"){
-  window.open("https://www.google.com","_blank","noopener");
-  speak("Opening Google.");return;
  }
 
- // Web search
- match=text.match(/(?:search the web for|google|search web for)\s+(.+)/i);
- if(match){
+ if (lower === "open google") {
+  window.open("https://www.google.com", "_blank", "noopener");
+  speak("Opening Google.");
+  return;
+ }
+
+ match = text.match(
+  /(?:search the web for|google|search web for)\s+(.+)/i
+ );
+
+ if (match) {
   webSearch(match[1]);
-  speak("Searching the web for "+match[1]);
+  speak("Searching the web for " + match[1]);
   return;
  }
 
- // Local time
- if(lower.includes("what time")||lower==="time"){
-  const reply="The current time is "+new Date().toLocaleTimeString();
-  addMessage("assistant",reply);speak(reply);return;
+ if (lower.includes("what time") || lower === "time") {
+  const reply = "The current time is " +
+   new Date().toLocaleTimeString();
+  addMessage("assistant", reply);
+  speak(reply);
+  return;
  }
 
- // Local date
- if(lower.includes("today's date")||lower==="date"){
-  const reply="Today's date is "+new Date().toDateString();
-  addMessage("assistant",reply);speak(reply);return;
+ if (lower.includes("today's date") || lower === "date") {
+  const reply = "Today's date is " +
+   new Date().toDateString();
+  addMessage("assistant", reply);
+  speak(reply);
+  return;
  }
 
  await askAI(text);
 }
 
-async function submitMessage(message){
- if(busy||!message.trim())return;
+async function submitMessage(message) {
+ if (busy || !message.trim()) return;
 
- addMessage("user",message);
+ addMessage("user", message);
+ history.push({role: "user", content: message});
+ history = history.slice(-10);
+ saveHistory();
+
  setBusy(true);
 
- try{
+ try {
   await processCommand(message);
- }finally{
+ } finally {
   setBusy(false);
   input.focus();
  }
 }
 
-form.addEventListener("submit",async event=>{
+form.addEventListener("submit", async event => {
  event.preventDefault();
- const message=input.value.trim();
- if(!message||busy)return;
- input.value="";
+
+ const message = input.value.trim();
+ if (!message || busy) return;
+
+ input.value = "";
  await submitMessage(message);
 });
 
-function startListening(){
- if(busy)return;
+/* MICROPHONE INPUT */
 
- const Recognition=
- window.SpeechRecognition||window.webkitSpeechRecognition;
+function startListening() {
+ if (busy) return;
 
- if(!Recognition){
-  statusText.textContent="VOICE INPUT NOT SUPPORTED";
+ const Recognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+ if (!Recognition) {
+  statusText.textContent = "VOICE INPUT NOT SUPPORTED";
   return;
  }
 
- if(recognition){
-  try{recognition.abort();}catch(e){}
+ if (recognition) {
+  try {
+   recognition.abort();
+  } catch (e) {}
  }
 
- recognition=new Recognition();
- recognition.lang=language.value;
- recognition.continuous=false;
- recognition.interimResults=false;
+ recognition = new Recognition();
+ recognition.lang = language.value;
+ recognition.continuous = false;
+ recognition.interimResults = false;
 
- statusText.textContent="LISTENING...";
- voiceButton.textContent="LISTENING...";
+ statusText.textContent = "LISTENING...";
+ voiceButton.textContent = "LISTENING...";
 
- recognition.onresult=async event=>{
-  const message=event.results[0][0].transcript;
-  voiceButton.textContent="🎙 ACTIVATE VOICE";
+ recognition.onresult = async event => {
+  const message = event.results[0][0].transcript;
+  voiceButton.textContent = "🎙 ACTIVATE VOICE";
   await submitMessage(message);
  };
 
- recognition.onerror=event=>{
-  statusText.textContent="MICROPHONE: "+event.error;
-  voiceButton.textContent="🎙 ACTIVATE VOICE";
+ recognition.onerror = event => {
+  statusText.textContent = "MICROPHONE: " + event.error;
+  voiceButton.textContent = "🎙 ACTIVATE VOICE";
  };
 
- recognition.onend=()=>{
-  voiceButton.textContent="🎙 ACTIVATE VOICE";
-  if(statusText.textContent==="LISTENING...")
-   statusText.textContent="SYSTEM READY";
+ recognition.onend = () => {
+  voiceButton.textContent = "🎙 ACTIVATE VOICE";
+
+  if (statusText.textContent === "LISTENING...") {
+   statusText.textContent = "SYSTEM READY";
+  }
  };
 
- try{
+ try {
   recognition.start();
- }catch(e){
-  statusText.textContent="MICROPHONE UNAVAILABLE";
-  voiceButton.textContent="🎙 ACTIVATE VOICE";
+ } catch (e) {
+  statusText.textContent = "MICROPHONE UNAVAILABLE";
+  voiceButton.textContent = "🎙 ACTIVATE VOICE";
  }
 }
 
-voiceButton.addEventListener("click",startListening);
+/* BUTTON EVENTS */
 
-if("speechSynthesis" in window){
- window.speechSynthesis.getVoices();
- window.speechSynthesis.onvoiceschanged=()=>{
-  window.speechSynthesis.getVoices();
+voiceButton.addEventListener("click", startListening);
+
+voicePack.addEventListener("change", applyPackSettings);
+
+language.addEventListener("change", () => {
+ populateVoiceList();
+ saveSettingsFromControls();
+});
+
+voiceSelect.addEventListener("change", () => {
+ saveSettingsFromControls();
+});
+
+rate.addEventListener("input", () => {
+ updateRangeLabels();
+ saveSettingsFromControls();
+});
+
+pitch.addEventListener("input", () => {
+ updateRangeLabels();
+ saveSettingsFromControls();
+});
+
+previewButton.addEventListener("click", previewVoice);
+
+stopButton.addEventListener("click", () => {
+ if ("speechSynthesis" in window) {
+  window.speechSynthesis.cancel();
+ }
+ statusText.textContent = "SYSTEM READY";
+});
+
+document.getElementById("clearHistoryButton")
+ .addEventListener("click", () => {
+  if (!confirm("Clear all saved JARVIS conversation history?")) {
+   return;
+  }
+
+  history = [];
+  saveHistory();
+  renderHistory();
+ });
+
+/* INITIALIZATION */
+
+loadSettingsIntoControls();
+renderHistory();
+
+if ("speechSynthesis" in window) {
+ populateVoiceList();
+
+ window.speechSynthesis.onvoiceschanged = () => {
+  populateVoiceList();
  };
+} else {
+ voiceInfo.textContent =
+  "Your browser does not support speech synthesis.";
 }
+
+saveSettingsFromControls();
+
 </script>
 </body>
 </html>
